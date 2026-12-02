@@ -13,6 +13,7 @@ class CheckoutPage(BasePage):
     CANCEL_BUTTON = (By.ID, "cancel")
     ERROR_MESSAGE = (By.CSS_SELECTOR, "[data-test='error']")
     SUCCSES_MESSAGE = (By.CSS_SELECTOR, "[data-test='success']")
+    URL = "https://www.saucedemo.com/checkout-step-one.html"
 
     def fill_form(self, info: CheckoutInfo):
         self.input(self.FIRST_NAME_FIELD, info.first_name)

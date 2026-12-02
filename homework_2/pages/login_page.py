@@ -10,6 +10,7 @@ class LoginPage(BasePage):
     PASSWORD = (By.NAME, "password")
     LOGIN_BUTTON = (By.CLASS_NAME, "submit-button")
     ERROR_MESSAGE = (By.CSS_SELECTOR, "[data-test='error']")
+    URL = "https://www.saucedemo.com/"
 
     def open_login_page(self):
         self.driver.get("https://www.saucedemo.com/")
@@ -20,4 +21,10 @@ class LoginPage(BasePage):
         self.input(self.PASSWORD, password)
         self.click(self.LOGIN_BUTTON)
         return ProductsPage(self.driver)
+
+    def login_error(self, username, password):
+        self.input(self.USERNAME, username)
+        self.input(self.PASSWORD, password)
+        self.click(self.LOGIN_BUTTON)
+        return self
 

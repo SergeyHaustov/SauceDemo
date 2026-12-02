@@ -15,10 +15,8 @@ class CartPage(BasePage):
     REMOVE_BUTTON = (By.CSS_SELECTOR, "button[data-test^='remove-']")
     CHECKOUT_BUTTON = (By.ID, "checkout")
     CART_HEADER = (By.CSS_SELECTOR, "[data-test='title']")
+    URL = "https://www.saucedemo.com/cart.html"
 
-    def wait_until_opened(self):
-        self.wait.until(EC.url_contains("/cart.html"))
-        return self
 
     def get_products(self):
         items = self.wait.until(EC.visibility_of_all_elements_located(self.CART_ITEMS))

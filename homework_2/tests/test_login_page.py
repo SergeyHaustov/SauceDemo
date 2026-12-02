@@ -20,7 +20,7 @@ def test_login_error(driver, username, password):
     with allure.step("Открываем страницу входа"):
         login_page = LoginPage(driver).open_login_page()
     with allure.step("Аутентификация"):
-        login_page.login(username, password)
+        login_page.login_error(username, password)
     allure.attach(
         driver.get_screenshot_as_png(),
         name="screenshot",
@@ -40,7 +40,7 @@ def test_login_only_username(driver):
     with allure.step("Открываем страницу входа"):
         login_page = LoginPage(driver).open_login_page()
     with allure.step("Вводим только логин"):
-        login_page.login("standard_user", "")
+        login_page.login_error("standard_user", "")
     allure.attach(
         driver.get_screenshot_as_png(),
         name="screenshot",
@@ -60,7 +60,7 @@ def test_login_only_password(driver):
     with allure.step("Открываем страницу входа"):
         login_page = LoginPage(driver).open_login_page()
     with allure.step("Вводим только пароль"):
-        login_page.login("", "secret_sauce")
+        login_page.login_error("", "secret_sauce")
         allure.attach(
             driver.get_screenshot_as_png(),
             name="screenshot",

@@ -9,19 +9,31 @@ from homework_2.pages.overview_page import OverviewPage
 
 
 @pytest.mark.negative
+@pytest.mark.parametrize(
+"info, expected_error",
+    [
+        (
+            CheckoutInfo(first_name="Ivan", last_name="Sauce", zip_code=""),
+            "Error: Postal Code is required",
+        ),
+        (
+            CheckoutInfo(first_name="", last_name="Sauce", zip_code="123"),
+            "Error: First Name is required",
+        ),
+        (
+            CheckoutInfo(first_name="Ivan", last_name="", zip_code="123"),
+            "Error: Last Name is required",
+        ),
+    ],
+    ids=["without-postal-code", "without-first-name", "without-last-name"],
+)
 @allure.title("Ввод данных покупателя")
 @allure.description("Проверяем форму ввода без Postal Code")
 @allure.severity(allure.severity_level.NORMAL)
 @allure.feature("Ввод данных покупателя")
 @allure.tag("UI")
-def test_checkout_page_without_zip(driver):
+def test_checkout_page_error(driver, info, expected_error):
     login_page = LoginPage(driver)
-
-    info = CheckoutInfo(
-        first_name="Ivan",
-        last_name="Sauce",
-        zip_code=""
-    )
 
     with allure.step("Логин, переходим в корзину, переходим к подтверждению"):
         checkout_page = (
@@ -33,7 +45,7 @@ def test_checkout_page_without_zip(driver):
             .go_to_checkout_page()
             .fill_form(info)
         )
-    with allure.step("Подтверждаем форму без ввода индекса"):
+    with allure.step("Подтверждаем форму"):
         checkout_page.click(checkout_page.CONTINUE_BUTTON)
 
     allure.attach(
@@ -42,85 +54,8 @@ def test_checkout_page_without_zip(driver):
         attachment_type=allure.attachment_type.PNG
     )
 
-    assert checkout_page.get_text(checkout_page.ERROR_MESSAGE) == (
-        "Error: Postal Code is required"
-    )
+    assert checkout_page.get_text(checkout_page.ERROR_MESSAGE) == expected_error
 
-
-@pytest.mark.negative
-@allure.title("Ввод данных покупателя")
-@allure.description("Проверяем форму ввода без имени покупателя")
-@allure.severity(allure.severity_level.NORMAL)
-@allure.feature("Ввод данных покупателя")
-@allure.tag("UI")
-def test_checkout_page_without_f_name(driver):
-    login_page = LoginPage(driver)
-
-    info = CheckoutInfo(
-        first_name="",
-        last_name="Sauce",
-        zip_code="123"
-    )
-    with allure.step("Логин, переходим в корзину, переходим к подтверждению"):
-        checkout_page = (
-            login_page
-            .open_login_page()
-            .login("standard_user", "secret_sauce")
-            .go_to_cart()
-            .wait_until_opened()
-            .go_to_checkout_page()
-            .fill_form(info)
-        )
-    with allure.step("Подтверждаем форму без ввода имени"):
-        checkout_page.click(checkout_page.CONTINUE_BUTTON)
-
-    allure.attach(
-        driver.get_screenshot_as_png(),
-        name="screenshot",
-        attachment_type=allure.attachment_type.PNG
-    )
-
-    assert checkout_page.get_text(checkout_page.ERROR_MESSAGE) == (
-        "Error: First Name is required"
-    )
-
-
-@pytest.mark.negative
-@allure.title("Ввод данных покупателя")
-@allure.description("Проверяем форму ввода без фамилии покупателя")
-@allure.severity(allure.severity_level.NORMAL)
-@allure.feature("Ввод данных покупателя")
-@allure.tag("UI")
-def test_checkout_page_without_l_name(driver):
-    login_page = LoginPage(driver)
-
-    info = CheckoutInfo(
-        first_name="Ivan",
-        last_name="",
-        zip_code="123"
-    )
-    with allure.step("Логин, переходим в корзину, переходим к подтверждению"):
-        checkout_page = (
-            login_page
-            .open_login_page()
-            .login("standard_user", "secret_sauce")
-            .go_to_cart()
-            .wait_until_opened()
-            .go_to_checkout_page()
-            .fill_form(info)
-        )
-    with allure.step("Подтверждаем форму без ввода фамилии"):
-        checkout_page.click(checkout_page.CONTINUE_BUTTON)
-
-    allure.attach(
-        driver.get_screenshot_as_png(),
-        name="screenshot",
-        attachment_type=allure.attachment_type.PNG
-    )
-
-    assert checkout_page.get_text(checkout_page.ERROR_MESSAGE) == (
-        "Error: Last Name is required"
-    )
 
 
 @pytest.mark.positive

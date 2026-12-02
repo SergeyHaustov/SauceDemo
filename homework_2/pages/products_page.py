@@ -8,8 +8,9 @@ class ProductsPage(BasePage):
 
     PRODUCTS = (By.CSS_SELECTOR, '.inventory_item')
     PRODUCT_NAME = (By.CSS_SELECTOR, '.inventory_item_name')
-    ADD_TO_CART = (By.CSS_SELECTOR, 'button')
+    ADD_TO_CART = (By.CSS_SELECTOR, "button[data-test^='add-to-cart-']")
     CART = (By.CSS_SELECTOR, '.shopping_cart_link')
+    URL = "https://www.saucedemo.com/inventory.html"
 
 
     def add_to_cart(self, product_name):
